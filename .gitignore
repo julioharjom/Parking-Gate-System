@@ -1,0 +1,28 @@
+# --- Rahasia & konfigurasi lokal (dibuat install.php) ---
+includes/config.local.php
+.env
+.env.*
+!.env.example
+
+# --- Database SQLite lokal ---
+database/*.sqlite
+database/*.sqlite3
+database/*.sqlite-wal
+database/*.sqlite-shm
+database/*.db
+
+# --- File hasil runtime (foto dokumentasi & lampiran) ---
+uploads/dokumentasi/*
+!uploads/dokumentasi/index.html
+uploads/kendaraan/*
+!uploads/kendaraan/index.html
+
+# --- Log, sampah OS & editor ---
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+vendor/
+node_modules/

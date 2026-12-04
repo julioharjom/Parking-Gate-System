@@ -1,0 +1,17 @@
+{
+    "name": "ktm-gate/ktm-gate",
+    "description": "Sistem kontrol akses gerbang parkir kampus berbasis web (PHP murni) + modul ESP32 (RFID MFRC522, servo, buzzer) — tanpa modul LED, tanpa sensor IR.",
+    "type": "project",
+    "version": "1.2.3",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.0",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "ext-session": "*",
+        "ext-json": "*"
+    }
+}

@@ -1,0 +1,8 @@
+.git
+.env
+includes/config.local.php
+database/*.sqlite*
+uploads/dokumentasi/*
+!uploads/dokumentasi/index.html
+uploads/kendaraan/*
+docs

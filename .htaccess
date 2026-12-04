@@ -1,0 +1,22 @@
+# ============================================================
+#  KTM-Gate — konfigurasi Apache (opsional, meningkatkan keamanan)
+#  Bila server Anda tidak memakai Apache, file ini diabaikan.
+# ============================================================
+
+# jangan tampilkan isi folder
+Options -Indexes
+
+# blokir akses langsung file database SQLite & konfigurasi lokal
+<FilesMatch "\.(sqlite|sqlite3|db|log)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^config\.local\.php$">
+  Require all denied
+</FilesMatch>
+
+# header keamanan dasar
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
