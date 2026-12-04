@@ -86,6 +86,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pasang'])) {
                     $pdo->exec("CREATE DATABASE IF NOT EXISTS `$nama` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
                 }
                 $pdo->exec("USE `$nama`");
+                // mulai dari tabel bersih (sisa percobaan instalasi yang gagal bisa
+                // menyebabkan "Duplicate entry"). Sama seperti jalur SQLite.
+                $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
+                foreach (['users','pengguna','kendaraan','lampiran_kendaraan','akses_log','devices','gate_logs','gate_commands','settings','password_resets'] as $t) {
+                    $pdo->exec("DROP TABLE IF EXISTS `$t`");
+                }
+                $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
             } else {
                 $dir = dirname(DB_SQLITE_PATH);
                 if (!is_dir($dir)) mkdir($dir, 0775, true);
