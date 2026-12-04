@@ -444,7 +444,7 @@ function seed_data(PDO $pdo, array $admin): void
     foreach ($log as $l) { $st->execute([$t($l[0]), $l[1], $l[2], $l[3], $l[4], $l[5], 'kca_rfid', $l[6], $l[7], 'esp32', $l[8]]); }
 
     // contoh log kemarin (perbandingan "vs kemarin")
-    $kem = date('Y-m-d ');
+    $kem = date('Y-m-d ', strtotime('-1 day'));
     $logKemarin = [
         [$kem . '07:41:00', 1, 'Rahmad Radhifan', 'E2-80-11-90-4A', 'L 1432 AB', 'mobil', 'berhasil', 'Valid (98 ms)', 98],
         [$kem . '08:08:00', 2, 'M. Irsyad Fitrah S.', 'E2-80-11-90-7C', 'L 1789 CD', 'mobil', 'berhasil', 'Valid (120 ms)', 120],
@@ -457,7 +457,7 @@ function seed_data(PDO $pdo, array $admin): void
         [$kem . '15:02:00', null, 'Pengguna Tidak Terdaftar', '0F-9A-33-5C-81', null, null, 'ditolak', 'Kartu tidak terdaftar', 55],
     ];
     $st = $pdo->prepare('INSERT INTO akses_log (waktu, pengguna_id, nama_snapshot, uid_kartu, nomor_polisi, jenis_kendaraan, metode, status, alasan, sumber, durasi_ms) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
-    foreach ($logKemarin as $l) { $st->execute($l); }
+    foreach ($logKemarin as $l) { $st->execute([$l[0], $l[1], $l[2], $l[3], $l[4], $l[5], 'kca_rfid', $l[6], $l[7], 'esp32', $l[8]]); }
 }
 ?>
 <!DOCTYPE html>
