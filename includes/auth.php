@@ -16,15 +16,30 @@ function auth_boot(): void
     }
     $https = is_https();
     session_name(SESSION_NAME);
+    // Path cookie = folder ROOT aplikasi. Skrip di /api/ (web.php, esp32.php) harus
+    // memakai path yang SAMA dengan halaman biasa; bila tidak, browser menyimpan dua
+    // cookie sesi (path "/" dan "/api") dan API membaca cookie /api yang kosong
+    // => dashboard tidak bisa membaca data & tombol palang gagal.
+    $skrip = $_SERVER['SCRIPT_NAME'] ?? '';
+    $dasar = preg_replace('#/api/[^/]*$#', '', $skrip, -1, $dalamApi);
+    if (!$dalamApi) {
+        $dasar = preg_replace('#/[^/]*$#', '', $skrip);
+    }
+    $cookiePath = $dasar !== '' ? $dasar : '/';
     session_set_cookie_params([
         'lifetime' => 0,                 // cookie sesi (browser ditutup = habis)
-        'path'     => preg_replace('#/[^/]*$#', '', $_SERVER['SCRIPT_NAME'] ?? '') ?: '/',
+        'path'     => $cookiePath,
         'domain'   => '',
         'secure'   => $https,
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
     session_start();
+    // bersihkan cookie sesi "nyasar" dari versi lama (path /api) di browser pengguna.
+    // (harus SETELAH session_start, yang menghapus header cookie bernama sama)
+    if (!headers_sent()) {
+        setcookie(SESSION_NAME, '', ['expires' => 1, 'path' => rtrim($dasar, '/') . '/api', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
+    }
 }
 
 /** Login. Return array error (kosong bila sukses). */
